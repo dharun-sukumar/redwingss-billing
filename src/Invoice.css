@@ -1,0 +1,288 @@
+:root {
+  --ink: #111111;
+  --muted: #2a2a2a;
+  --line: #2c2c2c;
+  --brand-blue: #1c1468;
+  --brand-red: #ef1f25;
+  --sheet-bg: #ececec;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.invoice-container {
+  min-height: 100vh;
+  background: var(--sheet-bg);
+  padding: 20px 0 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.invoice {
+  width: 594px;
+  background: #ffffff;
+  border: 3px solid var(--line);
+  padding: 18px 28px 24px;
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+}
+
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid var(--brand-blue);
+  padding-bottom: 8px;
+}
+
+.logo img {
+  width: 210px;
+  height: auto;
+  display: block;
+}
+
+.invoice-title h1 {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--brand-blue);
+  letter-spacing: 0.5px;
+  font-weight: 700;
+}
+
+.invoice-details {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.invoice-details p {
+  margin: 0;
+}
+
+.label {
+  font-weight: 700;
+}
+
+.invoice-to {
+  margin-top: 8px;
+}
+
+.invoice-to h3 {
+  margin: 0 0 3px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.invoice-to h4 {
+  margin: 0 0 2px;
+  font-size: 33px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.company-details {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.red-text {
+  color: var(--brand-red);
+}
+
+.invoice-table {
+  margin-top: 9px;
+  border-top: 2px solid #777;
+  padding-top: 6px;
+}
+
+.invoice-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 29px;
+}
+
+.invoice-table th,
+.invoice-table td {
+  border: 1px solid #202020;
+  padding: 4px 6px;
+}
+
+.invoice-table th {
+  text-align: center;
+  font-weight: 700;
+}
+
+.services-header {
+  width: 69%;
+}
+
+.hsn-header {
+  width: 14%;
+}
+
+.price-header {
+  width: 17%;
+}
+
+.service-cell {
+  text-align: left;
+  font-weight: 400;
+}
+
+.hsn-cell,
+.price-cell {
+  text-align: center;
+  font-weight: 700;
+}
+
+.price-cell {
+  text-align: right;
+  padding-right: 9px;
+}
+
+.summary-hsn,
+.summary-price {
+  vertical-align: middle;
+}
+
+.tax-row .service-cell,
+.tax-row .hsn-cell,
+.tax-row .price-cell {
+  font-weight: 700;
+}
+
+.total-section {
+  margin-top: 14px;
+  border-top: 2px solid #777;
+  padding-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.total-row {
+  display: flex;
+  width: 305px;
+}
+
+.total-label,
+.total-amount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  height: 36px;
+  font-size: 29px;
+}
+
+.total-label {
+  width: 146px;
+  background: var(--brand-blue);
+}
+
+.total-amount {
+  width: 159px;
+  background: var(--brand-red);
+}
+
+.due-date {
+  margin-top: 8px;
+  border-top: 2px solid #777;
+  padding-top: 6px;
+  font-size: 13px;
+}
+
+.due-date p {
+  margin: 0;
+}
+
+.payment-section {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 38px;
+}
+
+.payment-info,
+.address-info {
+  border-top: 2px solid #777;
+  padding-top: 7px;
+}
+
+.payment-info h4,
+.address-info h4 {
+  margin: 0 0 9px;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.payment-info p,
+.address-info p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.print-btn {
+  border: none;
+  background: #121212;
+  color: #ffffff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@page {
+  size: A4;
+  margin: 10mm;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .invoice-container {
+    background: #ffffff;
+    padding: 0;
+    margin: 0;
+    display: block;
+  }
+
+  .invoice {
+    width: auto;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    page-break-inside: auto;
+  }
+
+  .invoice-table table {
+    page-break-inside: auto;
+  }
+
+  .invoice-table thead {
+    display: table-header-group;
+  }
+
+  .invoice-table tr,
+  .total-section,
+  .due-date,
+  .payment-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-btn {
+    display: none;
+  }
+}

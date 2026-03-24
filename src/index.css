@@ -128,3 +128,77 @@
     @apply font-sans;
     }
 }
+
+@layer utilities {
+  .break-inside-avoid {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .break-before {
+    page-break-before: always;
+    break-before: page;
+  }
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .printable-invoice-wrapper {
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .printable-invoice {
+    width: 210mm !important;
+    max-width: 210mm !important;
+    min-height: 297mm !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+  }
+
+  .printable-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: auto !important;
+    font-size: 13px !important;
+  }
+
+  .printable-table th,
+  .printable-table td {
+    border: 1px solid #000 !important;
+    padding: 10px 12px !important;
+    white-space: normal !important;
+    line-height: 1.35 !important;
+    vertical-align: middle !important;
+  }
+
+  .printable-table th {
+    text-align: center !important;
+    font-weight: 700 !important;
+  }
+
+  .printable-table tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}

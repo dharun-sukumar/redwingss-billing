@@ -23,6 +23,22 @@ export interface Invoice {
   notes?: string;
 }
 
+export interface CompanyBankInfo {
+  name: string;
+  account: string;
+  ifsc: string;
+  branch: string;
+}
+
+export interface CompanyInfo {
+  name: string;
+  gst: string;
+  address: string;
+  phone: string;
+  email: string;
+  bank: CompanyBankInfo;
+}
+
 // Service catalog with HSN/SAC codes
 export const SERVICE_CATALOG = {
   MOBILE: [
@@ -68,7 +84,7 @@ export const SERVICE_CATALOG = {
   ],
 };
 
-export const COMPANY_INFO = {
+export const COMPANY_INFO: CompanyInfo = {
   name: 'RED WINGSS TECHVERSE PRIVATE LIMITED',
   gst: '33AARFM3201C1ZT',
   address: '53, SR Nagar, Kumaran Clg opp, Mangalam Road, Tiruppur 641687',
